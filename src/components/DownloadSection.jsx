@@ -58,7 +58,7 @@ export default function DownloadSection() {
               <div className="relative h-[520px] overflow-hidden">
                 <div className="absolute inset-0 animate-autoScroll">
                   <iframe
-                    src="http://localhost:5173"
+                    src="https://primeserve.vercel.app/"
                     title="PrimeServ App Preview"
                     className="w-full h-[900px] bg-white"
                   />

@@ -10,34 +10,41 @@ const banners = [
 
 export default function PromoBanner() {
   const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
+    if (paused) return;
+
     const interval = setInterval(() => {
       setIndex((prev) => (prev + 1) % banners.length);
-    }, 3000); // ⏱️ 2 seconds
+    }, 2500);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [paused]);
 
   return (
-    <section className="py-20 px-6">
-      <div className="max-w-7xl mx-auto rounded-[36px] overflow-hidden relative">
-
+    /* ❌ Hidden below 768px */
+    <section className="hidden md:block py-20 px-6">
+      <div
+        className="max-w-7xl mx-auto rounded-[36px] overflow-hidden relative"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+      >
         <AnimatePresence mode="wait">
           <motion.img
             key={index}
             src={banners[index]}
             alt="promo banner"
-            initial={{ opacity: 0, x: 40 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -40 }}
-            transition={{ duration: 0.6, ease: "easeInOut" }}
-            className="w-full h-[300px] md:h-[400px] object-cover absolute inset-0"
+            initial={{ opacity: 0, scale: 1.03 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.98 }}
+            transition={{ duration: 0.7, ease: "easeInOut" }}
+            className="w-full h-[260px] sm:h-[300px] md:h-[400px] object-cover absolute inset-0"
           />
         </AnimatePresence>
 
-        {/* Spacer to maintain height */}
-        <div className="w-full h-[300px] md:h-[400px]" />
+        {/* Height holder */}
+        <div className="w-full h-[260px] sm:h-[300px] md:h-[400px]" />
       </div>
     </section>
   );
